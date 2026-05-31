@@ -1,7 +1,7 @@
 ---
 title: "Transformer from Scratch in C++: No Frameworks, No Autograd"
 sidebarTitle: "Overview"
-description: "Port a complete PyTorch transformer to pure C++ using flat arrays and index math — from token embeddings to full encoder-decoder forward pass, zero dependencies."
+description: "Port a PyTorch transformer to pure C++ using flat arrays and index math — token embeddings through full encoder-decoder forward pass, zero dependencies."
 ---
 
 After implementing individual numerical kernels in C, this module assembles every piece into a complete, working transformer — the same encoder-decoder architecture underlying GPT-2 and the original "Attention Is All You Need" paper — written entirely in pure C++. There are no frameworks, no autograd graphs, no BLAS calls, and no external dependencies beyond the standard library. Every matrix multiply, every softmax, every layer normalization is a hand-written loop over a flat `float*` buffer. The result is a fully operational transformer that you can read line-by-line and understand exactly what every instruction does.
@@ -27,7 +27,7 @@ All twelve components are written from scratch and composed into a single forwar
 
 The transformer follows the classic encoder-decoder structure. Data moves in two parallel streams that merge in the decoder:
 
-```
+```text
 Source path
 ───────────
 src_tokens (int[])

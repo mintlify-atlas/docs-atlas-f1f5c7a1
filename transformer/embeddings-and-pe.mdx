@@ -1,7 +1,7 @@
 ---
 title: "Token Embeddings and Positional Encoding in C++"
 sidebarTitle: "Embeddings & PE"
-description: "How embeddings_forward performs a scaled token lookup and positional_encoding injects sinusoidal sin/cos position signals in-place — pure C++, no frameworks."
+description: "How embeddings_forward performs a scaled token lookup and positional_encoding injects sinusoidal position signals in-place — pure C++, no frameworks."
 ---
 
 Before any attention or feed-forward computation can happen, raw integer token IDs must be converted into dense floating-point vectors that the rest of the network can process. Then, because a transformer has no inherent sense of sequence order, fixed position signals must be injected into those vectors. These two steps — token embedding lookup and sinusoidal positional encoding — are the first things `transformer_block` executes on both the source and target token sequences.
@@ -52,7 +52,7 @@ The three nested loops are:
 
 ### Why scale by √d\_model?
 
-The dot products inside attention are computed between Q and K vectors of dimension `d_k = d_model / num_heads`. Dividing by `sqrt(d_k)` in the attention formula prevents those dot products from becoming very large in high dimensions. Scaling embeddings up by `sqrt(d_model)` at the input stage counterbalances this and keeps gradient flow well-conditioned during training — a detail from the original "Attention Is All You Need" paper.
+The dot products inside attention are computed between Q and K vectors of dimension `d_k = d_model / num_heads`. Dividing by `sqrt(d_k)` in the attention formula prevents those dot products from becoming very large in high dimensions. Scaling embeddings up by `sqrt(d_model)` at the input stage counterbalances this and keeps the magnitude of the embedded vectors consistent with the scale of later dot products — a detail from the original "Attention Is All You Need" paper.
 
 ---
 
@@ -62,7 +62,7 @@ A transformer processes all token positions simultaneously; unlike an RNN, it ha
 
 ### The formulas
 
-```
+```text
 PE[pos][2i]   = sin(pos / 10000^(2i / d_model))
 PE[pos][2i+1] = cos(pos / 10000^(2i / d_model))
 ```

@@ -1,7 +1,7 @@
 ---
-title: "Annotating Karpathy's GPT-2 Training Code in C"
+title: "GPT-2 Study: Annotating Karpathy's llm.c Source Code"
 sidebarTitle: "GPT-2 Study"
-description: "Studying Karpathy's llm.c by annotating train_gpt2.c — encoder forward/backward, layernorm forward/backward, flat indexing, and the 124M parameter layout."
+description: "Studying Karpathy's llm.c by annotating train_gpt2.c — encoder forward/backward, layernorm forward/backward, flat indexing, and the 124M param layout."
 ---
 
 `train_gpt2_annotated.c` is Karpathy's GPT-2 training code with line-by-line annotations added to explain the tensor shapes, the flat-index formulas, why each intermediate value is kept, and how each function maps to the GPT-2 architecture. The goal is to understand every forward and backward pass function before writing CUDA versions of them. Reading the C code — where the loops are explicit and the memory layout is undisguised — is a far more direct path to that understanding than reading framework source code.
@@ -95,7 +95,7 @@ This pointer-into-flat-array idiom appears without variation in `encoder_forward
 
 ```c
 int param_sizes[16] = {
-    38633472,   // wte: token embedding table (V=50257, C=768) → 50257*768
+    38633472,   // wte: token embedding table (V=50304, C=768) → 50304*768 (vocab padded to multiple of 64)
     786432,     // wpe: position embedding table (maxT=1024, C=768) → 1024*768
     9216,       // ln1w: layernorm 1 weights, 12 layers × 768 channels
     9216,       // ln1b: layernorm 1 biases

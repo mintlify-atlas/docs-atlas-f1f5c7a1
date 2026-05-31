@@ -1,7 +1,7 @@
 ---
 title: "CUDA Execution Model: Kernels, Threads, Blocks, and Grids"
 sidebarTitle: "Execution Model"
-description: "CUDA kernels, the thread→block→grid execution hierarchy, global thread index computation, and hands-on hello-world and vector-add exercises on the RTX 4070."
+description: "CUDA kernels, thread-block-grid hierarchy, global index computation, and hands-on hello-world and vector-add exercises on the RTX 4070."
 ---
 
 CUDA programs don't loop — they launch. Instead of writing a `for` loop that iterates over every element of an array, you write a **kernel**: a function that describes the work for a *single* element, and then ask the GPU to run that function on thousands of elements at once. Every thread executes the same code, but each one carries a unique identity — its thread and block indices — that it uses to select exactly which piece of data to operate on. Internalising this shift from sequential iteration to parallel dispatch is the first and most important conceptual step in GPU programming.
@@ -123,7 +123,7 @@ Each thread independently computes the full dot product for its assigned output 
 PMPP Chapter 2 covers the execution model in full detail: warp scheduling, SIMD execution, divergence (what happens when threads in the same warp take different branches), and occupancy (how many warps can be live on an SM simultaneously). The hands-on exercises above build the concrete intuition that makes those abstract concepts legible.
 
 <Note>
-  CUDA Mode Lectures 1–3 supplement the textbook with profiler-driven analysis. Lecture 1 shows how to read `nvprof` / Nsight output and connect raw kernel timings back to the thread hierarchy and occupancy constraints covered here.
+  **CUDA Mode Lectures 1–3** are listed alongside PMPP as part of the reading for this module. They supplement the textbook and are worth working through after completing the hands-on exercises here.
 </Note>
 
 The next page moves from *execution* to *memory*: once you know which thread does which work, the bottleneck almost always becomes how fast that thread can read and write data.

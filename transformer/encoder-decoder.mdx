@@ -1,7 +1,7 @@
 ---
 title: "Encoder and Decoder Blocks: Composing Attention and FFN"
 sidebarTitle: "Encoder & Decoder"
-description: "How encoder_block and decoder_block compose attention, residual connections, layer normalization, and feed-forward networks into the transformer's repeating units."
+description: "How encoder_block and decoder_block compose attention, residual connections, layer norm, and feed-forward networks into the transformer's repeating units."
 ---
 
 The encoder and decoder blocks are the repeating units of the transformer. They are not new primitives — they are specific compositions of components already covered: attention, layer normalization, feed-forward networks, and residual connections. Understanding a block means understanding the order in which those components are called, which buffers are passed between them, and what the data looks like at each step. This page walks through the feed-forward network, residual connection, and then the full encoder and decoder block implementations as they appear in `model.cpp`.
@@ -67,7 +67,7 @@ void residual(float* out, float* x, float* sublayer_out, int B, int T, int d_mod
 }
 ```
 
-`x` is the block's input before the sub-layer. `sublayer_out` is the result of attention or FFN. Their sum is the residual-connected output. This skip connection allows gradients to flow directly to earlier layers without passing through attention or FFN, which is what makes deep transformer stacks trainable.
+`x` is the block's input before the sub-layer. `sublayer_out` is the result of attention or FFN. Their sum is the residual-connected output. This skip connection ensures the original input signal is preserved at every layer, which is what allows deep transformer stacks to remain numerically stable.
 
 ---
 
@@ -134,7 +134,7 @@ Notice that `attention_forward` is called with `x, x, x` for the `x`, `k_input`,
 
 ## Decoder block
 
-The decoder block has three sub-layers instead of two. The extra sub-layer is cross-attention, which connects the decoder to the encoder's output. The decoder also uses a causal mask on its self-attention sub-layer to prevent each token from attending to future positions during training.
+The decoder block has three sub-layers instead of two. The extra sub-layer is cross-attention, which connects the decoder to the encoder's output. The decoder also uses a causal mask on its self-attention sub-layer to prevent each token from attending to future positions — required for autoregressive generation where each output token can only depend on previously generated tokens.
 
 **Order of operations:**
 1. **Masked self-attention** on `x` (`causal=true`)

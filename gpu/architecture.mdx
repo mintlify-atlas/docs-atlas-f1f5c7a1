@@ -52,7 +52,7 @@ NVIDIA's CUDA framework exposes the GPU as a flat collection of **threads** that
 This hierarchy maps directly onto the hardware. Blocks are executed on **Streaming Multiprocessors (SMs)** — the GPU's compute units — and each SM runs multiple blocks concurrently by rapidly context-switching between groups of 32 threads called **warps**.
 
 <Note>
-  The hands-on work for this module uses an **RTX 4070**, a modern consumer GPU with 5,888 CUDA cores across 46 SMs. Running `deviceQuery` after setting up the CUDA environment reveals the full hardware spec: number of SMs, max threads per block, memory bandwidth, and compute capability. These numbers directly constrain how you design kernels.
+  The hands-on work for this module uses an **RTX 4070**. Running `deviceQuery` after setting up the CUDA environment reveals the hardware spec — number of SMs, max threads per block, memory bandwidth, and compute capability. These numbers directly constrain how you design kernels.
 </Note>
 
 ## Reading Map
@@ -70,5 +70,9 @@ The three PMPP chapters that underpin this module follow a natural progression:
     Global, shared, and register memory — their sizes, latencies, and the tiling strategies that extract maximum performance from the hardware.
   </Step>
 </Steps>
+
+<Note>
+  **CUDA Mode Lectures 1–3** accompany PMPP and are part of the reading for this module. They are listed in the hands-on section alongside the textbook chapters and provide a complementary view of the material covered in the following pages.
+</Note>
 
 The next page covers the CUDA execution model in depth: how kernels are written, how thread IDs work, and how the hello-world and vector-add exercises build the intuition you need before writing a GPU matmul kernel.

@@ -1,12 +1,12 @@
 ---
-title: "C++ GPU Inference: Systems ML from the Ground Up"
+title: "C++ GPU Inference: Systems ML from First Principles"
 sidebarTitle: "Introduction"
 description: "Build real ML components in C++ from scratch — pointer arithmetic, smart pointers, LLM kernels, CUDA basics, and a complete transformer forward pass."
 ---
 
 Most machine learning engineers never see what happens beneath the framework. PyTorch, NumPy, and CUDA libraries abstract away the flat arrays, index arithmetic, memory layout decisions, and kernel scheduling that make neural networks actually run. This project is a structured attempt to remove every one of those abstractions — starting from the very basics of C++ and working up through GPU programming to a complete transformer forward pass written in pure C++, with no frameworks, no autograd, and no hidden allocations.
 
-The result is four interconnected learning layers: a C++ foundation that covers everything from primitive types to C++20 concepts and CMake, a hands-on study of Karpathy's `llm.c` that reimplements the core LLM kernels in C, a GPU architecture phase grounded in the PMPP textbook and CUDA Mode lectures, and a final C++ transformer port that reproduces every component of the architecture — embeddings, positional encoding, multi-head attention, feedforward blocks, encoder, decoder, and the full forward pass — in plain code you can read and compile yourself.
+The result is four interconnected learning layers: a C++ foundation that covers everything from primitive types to C++20 concepts and CMake, a hands-on study of Karpathy's `llm.c` that reimplements the core LLM kernels in C++, a GPU architecture phase grounded in the PMPP textbook and CUDA Mode lectures, and a final C++ transformer port that reproduces every component of the architecture — embeddings, positional encoding, multi-head attention, feedforward blocks, encoder, decoder, and the full forward pass — in plain code you can read and compile yourself.
 
 ## Why write a transformer in C++?
 
@@ -25,7 +25,7 @@ Working through these questions from scratch builds intuitions that transfer dir
     Language fundamentals from scratch: types, pointers, smart pointers, move semantics, C++20 concepts, STL containers, and CMake for multi-file builds. Weeks 1 and 2 of the roadmap.
   </Card>
   <Card
-    title="LLM Kernels in C"
+    title="LLM Kernels in C++"
     icon="microchip"
     href="/llm-kernels/overview"
   >

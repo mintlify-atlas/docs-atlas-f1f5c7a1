@@ -1,7 +1,7 @@
 ---
 title: "GPU Memory Hierarchy: Global, Shared, and Register Memory"
 sidebarTitle: "Memory Model"
-description: "CUDA memory tiers — global, shared, and register — their latencies and sizes, and how tiled shared-memory access eliminates the bandwidth bottleneck in matmul."
+description: "CUDA memory tiers — global, shared, and register — their latencies and sizes, and how shared-memory tiling eliminates the matmul bandwidth bottleneck."
 ---
 
 Writing a correct CUDA kernel is the easy part. Writing a *fast* one almost always comes down to memory. The GPU has vast computational throughput, but that throughput is wasted the moment threads are sitting idle waiting for data to arrive from slow memory. Understanding which memory tier to use — and designing your access patterns accordingly — is the difference between a kernel that is compute-bound (doing real work) and one that is bandwidth-bound (waiting on memory transfers). PMPP Chapter 3 builds this understanding from the ground up.
@@ -14,7 +14,7 @@ CUDA exposes three distinct memory spaces to a kernel. Each has a different scop
   <Tab title="Global Memory">
     **Global memory** is the large DRAM pool on the GPU board — several gigabytes on a card like the RTX 4070. It is accessible by every thread in every block across the entire grid, and it persists for the lifetime of the CUDA context. All `cudaMalloc` allocations and host-to-device transfers land here.
 
-    The cost: global memory latency is roughly **400–800 cycles**. A thread that loads a value from global memory and immediately uses it will stall for hundreds of cycles waiting for the data to arrive. The GPU hides some of this latency by switching to another ready warp, but when all warps are waiting on memory, the compute units go idle.
+    The cost: global memory latency is **very high** — PMPP Chapter 3 characterises it as hundreds of cycles. A thread that loads a value from global memory and immediately uses it will stall waiting for the data to arrive. The GPU hides some of this latency by switching to another ready warp, but when all warps are waiting on memory, the compute units go idle.
 
     ```cuda
     // Global memory access — potentially hundreds of cycles of latency
@@ -22,11 +22,11 @@ CUDA exposes three distinct memory spaces to a kernel. Each has a different scop
     ```
   </Tab>
   <Tab title="Shared Memory">
-    **Shared memory** is an on-chip SRAM bank associated with each Streaming Multiprocessor. It is shared by all threads in a **block** (not the entire grid) and has a latency of roughly **5 cycles** — about 100× lower than global memory.
+    **Shared memory** is an on-chip SRAM bank associated with each Streaming Multiprocessor. It is shared by all threads in a **block** (not the entire grid) and is dramatically faster than global memory — PMPP Chapter 3 describes the latency gap as roughly two orders of magnitude.
 
     Shared memory is declared with the `__shared__` qualifier and is typically used as a **staging buffer**: threads cooperatively load a tile of data from global memory into shared memory, synchronise, and then perform their computation reading from the fast on-chip buffer instead of slow DRAM.
 
-    The constraint: each block has a fixed shared memory budget — typically **48 KB** on modern hardware. Tile sizes must be chosen to stay within this limit.
+    The constraint: each block has a fixed shared memory budget. Tile sizes must be chosen to stay within the limit reported by `deviceQuery` for your specific GPU.
 
     ```cuda
     __shared__ float tile_A[TILE_SIZE][TILE_SIZE];
@@ -42,7 +42,7 @@ CUDA exposes three distinct memory spaces to a kernel. Each has a different scop
   <Tab title="Registers">
     **Registers** are the fastest storage available. Each thread has its own private set — there is no sharing across threads. Access is essentially zero-latency: a value in a register can be consumed on the very next instruction.
 
-    The catch: registers are extremely scarce. Each SM has a finite register file (typically 65,536 32-bit registers), divided among all the threads currently resident. Using too many registers per thread reduces **occupancy** — fewer warps can live on the SM simultaneously, leaving less work available to hide memory latency.
+    The catch: registers are scarce. Each SM has a finite register file divided among all threads currently resident. Using too many registers per thread reduces **occupancy** — fewer warps can live on the SM simultaneously, leaving less work available to hide memory latency.
 
     Ordinary local variables in a kernel automatically live in registers:
 
@@ -90,7 +90,7 @@ The total global memory traffic is `O(M × K × N)` — far more than the data a
     Call `__syncthreads()` to ensure every thread has finished writing to shared memory before any thread begins reading from it.
   </Step>
   <Step title="Accumulate the partial dot product">
-    Each thread iterates over the `TILE_SIZE` elements in its tile, reading from shared memory (fast, ~5 cycles each). It accumulates into a register variable.
+    Each thread iterates over the `TILE_SIZE` elements in its tile, reading from shared memory (fast on-chip access). It accumulates into a register variable.
   </Step>
   <Step title="Repeat for the next tile, then write output">
     After all tile steps are complete, each thread writes its accumulated result to global memory once. This is the only global memory write.
@@ -143,6 +143,8 @@ __global__ void tiled_matmul(float* A, float* B, float* C,
 
 ## Connection to the CPU Transformer Code
 
+Understanding where GPU memory concepts map onto the CPU transformer kernels studied earlier helps build a mental bridge between the two execution models. The indexing math stays the same — only the physical location of that memory, and the cost of accessing it, changes.
+
 <Note>
   In the CPU transformer (`llm.c` study), matrices are allocated with `new float[]` — plain heap memory that the CPU accesses through its cache hierarchy. When these kernels are ported to the GPU, those allocations become `cudaMalloc` calls and the pointers point into **global memory**. The indexing math (`m * N + n`, `b * T * C + t * C + c`, etc.) is unchanged — what changes is where that memory physically lives and how fast it is to access.
 </Note>
@@ -151,10 +153,14 @@ The full memory hierarchy, summarised:
 
 | Memory | Scope | Size | Latency | Declared with |
 |---|---|---|---|---|
-| Register | Per-thread | ~256 × 4 B | ~1 cycle | Automatic (local vars) |
-| Shared | Per-block | ~48 KB | ~5 cycles | `__shared__` |
-| Global | All threads | GBs | ~400–800 cycles | `cudaMalloc` |
+| Register | Per-thread | Small, finite per SM | Lowest (~1 cycle) | Automatic (local vars) |
+| Shared | Per-block | On-chip SRAM, limited per block | Low (on-chip) | `__shared__` |
+| Global | All threads | GBs (device DRAM) | High (hundreds of cycles) | `cudaMalloc` |
 
 <Tip>
   The golden rule: **minimise global memory reads**. Every element you load from global memory should ideally be reused as many times as possible — first by staging it in shared memory, then by keeping running totals in registers. The tiled matmul above demonstrates both: one global load per element per tile, then `TILE_SIZE` reuses entirely from shared memory.
 </Tip>
+
+<Note>
+  **CUDA Mode Lectures 1–3** are part of the reading for this module alongside PMPP Chapters 1–3. Work through them after the hands-on exercises — they provide practical context for the memory hierarchy and execution model concepts covered across this GPU fundamentals section.
+</Note>
