@@ -1,0 +1,88 @@
+{
+  "projectType": "ai-ml",
+  "projectName": "C++ GPU Inference",
+  "projectDescription": "A structured learning project covering C++ systems programming fundamentals, LLM kernel implementations in C/C++, GPU architecture foundations, and a complete transformer built from scratch in pure C++ — no frameworks, no autograd.",
+  "theme": "aspen",
+  "primaryColor": "#10B981",
+  "lightColor": "#34D399",
+  "darkColor": "#059669",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "roadmap"
+            ]
+          },
+          {
+            "group": "C++ Core",
+            "pages": [
+              "cpp-core/fundamentals",
+              "cpp-core/memory-and-pointers",
+              "cpp-core/move-semantics",
+              "cpp-core/templates-and-concepts",
+              "cpp-core/stl-and-data-structures",
+              "cpp-core/build-system"
+            ]
+          },
+          {
+            "group": "LLM Kernels in C",
+            "pages": [
+              "llm-kernels/overview",
+              "llm-kernels/tensor-indexing",
+              "llm-kernels/matmul",
+              "llm-kernels/layernorm",
+              "llm-kernels/softmax",
+              "llm-kernels/gpt2-study"
+            ]
+          },
+          {
+            "group": "GPU Fundamentals",
+            "pages": [
+              "gpu/architecture",
+              "gpu/cuda-execution-model",
+              "gpu/memory-model"
+            ]
+          },
+          {
+            "group": "Transformer in C++",
+            "pages": [
+              "transformer/overview",
+              "transformer/embeddings-and-pe",
+              "transformer/attention",
+              "transformer/encoder-decoder",
+              "transformer/full-forward-pass"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Complete C++ systems fundamentals: types, pointers, references, structs, smart pointers, move semantics, C++20 concepts, STL",
+    "LLM kernel implementations in pure C/C++: matmul, layernorm, softmax, positional encoding, embeddings",
+    "Annotated study of Karpathy's llm.c / train_gpt2.c including forward and backward passes",
+    "GPU architecture foundations: CUDA execution model, threads/blocks/grids, global/shared/register memory",
+    "Full transformer implemented from scratch in C++: embeddings, PE, multi-head attention (causal + cross), FFN, encoder block, decoder block, full forward pass",
+    "CMake build system setup for multi-file C++ projects",
+    "pybind11 bridge for exposing C++ tensor primitives to Python"
+  ],
+  "publicApiSurface": [
+    "matmul(float* A, float* B, float* bias, float* out, int M, int K, int N)",
+    "layernorm(float* out, float* x, float* gamma, float* beta, float eps, int B, int T, int d_model)",
+    "softmax(float* out, float* x, int B, int T, int C)",
+    "embeddings_forward(float* out, int* tokens, float* weight, int B, int T, int d_model)",
+    "positional_encoding(float* x, int B, int T, int d_model)",
+    "attention_forward(float* out, float* x, float* k_input, float* v_input, float* Wq, float* Wk, float* Wv, float* Wo, int B, int T, int num_heads, int d_model, bool causal)",
+    "feedforward_forward(float* out, float* x, float* W1, float* b1, float* W2, float* b2, int B, int T, int d_model, int d_ff)",
+    "residual(float* out, float* x, float* sublayer_out, int B, int T, int d_model)",
+    "encoder_block(float* out, float* x, ...weights..., float eps, int B, int T, int num_heads, int d_model, int d_ff)",
+    "decoder_block(float* out, float* x, float* enc_out, ...weights..., float eps, int B, int T, int num_heads, int d_model, int d_ff)",
+    "projection_forward(float* out, float* x, float* W, int B, int T, int d_model, int vocab_size)",
+    "transformer_block(float* out, int* src_tokens, ..., int B, int T, int num_heads, int d_model, int d_ff, int N)"
+  ]
+}

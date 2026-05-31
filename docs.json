@@ -1,72 +1,77 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "C++ GPU Inference",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "primary": "#10B981",
+    "light": "#34D399",
+    "dark": "#059669"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/VrajPatel105/cpp-gpu-inference"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/VrajPatel105/cpp-gpu-inference"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "roadmap"
+            ]
+          },
+          {
+            "group": "C++ Core",
+            "pages": [
+              "cpp-core/fundamentals",
+              "cpp-core/memory-and-pointers",
+              "cpp-core/move-semantics",
+              "cpp-core/templates-and-concepts",
+              "cpp-core/stl-and-data-structures",
+              "cpp-core/build-system"
+            ]
+          },
+          {
+            "group": "LLM Kernels in C",
+            "pages": [
+              "llm-kernels/overview",
+              "llm-kernels/tensor-indexing",
+              "llm-kernels/matmul",
+              "llm-kernels/layernorm",
+              "llm-kernels/softmax",
+              "llm-kernels/gpt2-study"
+            ]
+          },
+          {
+            "group": "GPU Fundamentals",
+            "pages": [
+              "gpu/architecture",
+              "gpu/cuda-execution-model",
+              "gpu/memory-model"
+            ]
+          },
+          {
+            "group": "Transformer in C++",
+            "pages": [
+              "transformer/overview",
+              "transformer/embeddings-and-pe",
+              "transformer/attention",
+              "transformer/encoder-decoder",
+              "transformer/full-forward-pass"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

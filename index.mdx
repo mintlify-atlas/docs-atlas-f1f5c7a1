@@ -1,20 +1,51 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "C++ GPU Inference: Systems Programming for ML"
+sidebarTitle: "Home"
+description: "A ground-up journey through C++ systems programming, LLM kernel implementations, CUDA GPU fundamentals, and building a complete transformer from scratch in pure C++."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+C++ GPU Inference is a structured engineering study covering the full stack from C++ language fundamentals through GPU-accelerated ML inference — written in pure C and C++ with no frameworks, no autograd, and no abstractions hiding the underlying math.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+The project is organized into four progressively deeper layers: C++ language mastery, LLM kernel implementations in C (studying Karpathy's llm.c), GPU architecture and CUDA foundations, and finally a complete transformer built from scratch including multi-head attention, encoder/decoder blocks, and the full forward pass.
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Understand what this project covers, the motivation behind it, and how the four learning layers connect.
+  </Card>
+  <Card title="Roadmap" icon="map" href="/roadmap">
+    See the full week-by-week progression from C++ basics to GPU inference.
+  </Card>
+  <Card title="C++ Core" icon="code" href="/cpp-core/fundamentals">
+    Start with C++ fundamentals: types, pointers, smart pointers, move semantics, and C++20 concepts.
+  </Card>
+  <Card title="LLM Kernels" icon="microchip" href="/llm-kernels/overview">
+    Implement matmul, layernorm, softmax, and embeddings in pure C — the building blocks of every LLM.
+  </Card>
+  <Card title="GPU Fundamentals" icon="server" href="/gpu/architecture">
+    Learn the CUDA execution model: kernels, threads, blocks, grids, and the GPU memory hierarchy.
+  </Card>
+  <Card title="Transformer in C++" icon="brain" href="/transformer/overview">
+    Walk through the complete transformer forward pass — attention, FFN, encoder, decoder — all in C++.
+  </Card>
+</CardGroup>
+
+## What's inside
+
+<Steps>
+  <Step title="Master C++ Systems Programming">
+    Work through standalone programs covering every low-level concept: pointers and references, struct padding and alignment, smart pointers with RAII semantics, move constructors, C++20 concepts, and the STL. Build with CMake for multi-file projects.
+  </Step>
+  <Step title="Implement LLM Kernels from Scratch">
+    Write the core building blocks that every language model depends on — matrix multiplication with flat array indexing, layer normalization with mean/variance/rstd, numerically stable softmax, token embeddings, and positional encoding — all in pure C/C++.
+  </Step>
+  <Step title="Understand GPU Architecture">
+    Study the CUDA execution model from first principles: why GPUs exist, how kernels map to threads and blocks, and how global/shared/register memory behaves under real workloads.
+  </Step>
+  <Step title="Build a Complete Transformer">
+    Assemble every component — embeddings, positional encoding, multi-head attention (with causal masking and cross-attention), feed-forward networks, residual connections, layer norm, encoder and decoder blocks — into a full transformer forward pass verified against a PyTorch reference.
+  </Step>
+</Steps>
+
+<Note>
+All code in this project runs on CPU unless noted. GPU kernels are studied conceptually via PMPP and CUDA Mode lectures; the transformer implementation is a clean CPU reference designed to make the math explicit before moving to CUDA.
+</Note>
